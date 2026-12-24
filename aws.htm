@@ -1,0 +1,423 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Working lobby</title>
+  <link rel="icon" type="image/x-icon" href="/favicon32x32.ico">
+
+<style>
+body, table, select, summary {
+  font-size: 22px;
+  background-color: black;
+}
+
+code {
+  font-size: 12px;
+}
+
+p, td, select, summary, li, code {
+  color: white;
+}
+
+input, button {
+  font-size: 22px;
+  background-color: gray;
+}
+
+a {
+  color: #66FF66;
+}
+
+table, th, td {
+  border: 1px solid gray;
+  border-collapse: collapse;
+  padding: 15px;
+  text-align: center;
+}
+
+  .custom-fieldset {
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 5px;
+	color: #FFFFFF;
+  }
+  .custom-legend {
+    color: #FFFFFF;
+    font-weight: bold;
+    padding: 0 5px; /* 讓文字與邊框有些許間距 */
+  }
+
+.gradient-text {
+  /* 1. 設定漸層背景 (由右至左，藍色到紫色) */
+  background-image: linear-gradient(to bottom, #4ffffe, #eeaf3e);
+  
+  /* 2. 將背景裁剪為文字範圍 (需要加上 -webkit- 前綴) */
+  -webkit-background-clip: text;
+  background-clip: text;
+  
+  /* 3. 將原始文字顏色設為透明，露出背景 */
+  color: transparent;
+  
+  /* 可選：增加粗體讓效果更明顯 */
+  font-weight: bold;
+}
+
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-gradient-text {
+  background-image: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+  background-size: 300% auto; /* 放大背景尺寸以製作動畫 */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientAnimation 4s linear infinite;
+}
+
+</style>
+
+<script>
+    function fn_StringTrim(ObjID) {
+	    var ObjValue = document.getElementById(ObjID).value;
+		document.getElementById(ObjID).value = ObjValue.trim();
+	}
+</script>
+
+</head>
+
+<hody>
+
+<p>
+<del><a href="https://aws-support-babelfish-mand.corp.amazon.com/zh/primarydb" target="_blank">Babelfish</a>
+(<a href="https://riceball.support.aws.dev/zh/primarydb" target="_blank" style="background-color:Tomato;color:White;">Riceball</a>)</del>
+|
+<a href="https://ip-tool.security.aws.dev/" target="_bland">IP-tool</a>
+|
+<a href="https://oncall.corp.amazon.com/#/" target="_bland" class="gradient-text">On-call排班</a>
+|
+<a href="https://w.amazon.com/bin/view/AWSSupportMandarin/TPE/Miscellaneous/Leave#H75338ACB88DC4F11" target="_bland">請假流程wiki</a>
+|
+<a href="https://w.amazon.com/bin/view/LanguageSECollaborationProcess/LSEWorkflow/" target="_bland">支援日文case-wiki</a>
+|
+<a href="https://w.amazon.com/bin/view/AWSSupportMandarin/TPE" target="_bland">TPE Wiki</a>
+</p>
+
+<hr/>
+
+<p>
+<details>
+<summary>
+<font style="font-size: 36px;">&#128645;&#128645;&#128645; </font><a href="https://w.amazon.com/bin/view/AWSSupportMandarin/OperationalExcellence/CaseHandling#HHighSevRelay28HSR29" target="_blank" class="animated-gradient-text">High Sev Relay (HSR)</a><font style="font-size: 36px;"> &#128645;&#128645;&#128645;</font>
+</summary>
+<a href="https://w.amazon.com/bin/view/Heap/Runbook/HighSevRelay#HWhichstatesarenon-interruptible3F" target="_bland">Which states are non-interruptible</a>
+<pre><code>
+NON_INTERRUPTIBLE_STATE_LIST = [
+    "At Lunch",
+    "Customer Meeting",
+    "In Training",
+    "Interviewing",
+    "Offline",
+    "On Break",
+    "On Call",
+    "On Chat",
+    "System Issues",
+    "After Chat - State Transition",
+    "After Call - State Transition"
+]
+
+NOTE: 
+
+- "After Chat - State Transition" and "After Call - State Transition" indicate the 3-minute cooldown period following status changes from "After Chat" or "After Call."
+- "In training" is interruptible during weekends
+- "Profile Role" is non-interruptible on profile queues only. On domain queues it stays interruptible.
+</code></pre>
+</details>
+</p>
+
+<hr/>
+
+<fieldset class="custom-fieldset">
+  <legend class="custom-legend">PP工具</legend>
+  <table style="font-size: 12px;">
+    <tr>
+	  <td style="padding: 3px;">GACD狀態</td><td style="padding: 3px;">PP: <b style="color: red;">Sup Ops</b></td><td style="padding: 3px;">IME oncall: <del>PSAP</del> <b style="color: red;">Sup Ops</b></td>
+	</tr>
+  </table>
+<a href="https://command-center.support.aws.a2z.com/awshandover?CSGroupId=f27867c9-4eec-4166-a388-7086921d18ff" target="_blank">Handover (PP交接)</a>
+|
+<a href="https://tiny.amazon.com/pi7mtbth/pp-tasks" target="_blank">Tasks (SIM-T search)</a>
+|
+<a href="https://w.amazon.com/bin/view/AWSSupportPortal/GlobalLanguageSupport/CaseTranslation" target="_blank">KMT 2.0 (遇到EN工程師要把case轉回來時)</a>
+</fieldset>
+
+<p style="font-size: 20px;">
+Command Center - <a href="https://command-center.support.aws.a2z.com/" target="_blank">Lobby</a>
+|
+<a href="https://command-center.support.aws.a2z.com/case-console#/dashboard" target="_blank" class="animated-gradient-text">My Cases</a>
+(<a href="https://command-center.support.aws.a2z.com/case-console#/search" target="_blank">Search</a>)
+|
+<a href="https://command-center.support.aws.a2z.com/supportDashboard#/dashboard?profileName=Primary" target="_blank">Support dashboard</a>
+|
+<a href="https://command-center.support.aws.a2z.com/performance-metrics" target="_blank">Performance Metrics</a>
+|
+<a href="https://us-east-1.quicksight.aws.amazon.com/sn/account/aws-support-bia/dashboards/eb5a09c3-4b8e-411d-96d7-713d002cb6a6" target="_blank" style="font-size: 18px;">Engineer Performance Dashboard (EPD)</a>
+|
+<a href="https://command-center.support.aws.a2z.com/harbinger-notices#/notices" target="_blank">Harbinger</a>
+|
+<a href="https://command-center.support.aws.a2z.com/troubleshooting#/script-runner/DanteCrossAccountSupport_contributionmodelasset_Dante-CrossAccountSupport-Check" target="_blank" style="background-color:green;color:White;">查詢Cross-Account</a>
+</p>
+
+<p>
+Command Center - Case ID: <input type=text id=caseid onchange="fn_StringTrim(this.id.toString())" /> <input type=button id=btn_caseid onclick='fn_OpenCase()' value='Open command center case'/>
+
+    <script>
+        function fn_OpenCase() {
+            var n_caseid = document.getElementById("caseid").value;
+            window.open("https://command-center.support.aws.a2z.com/case-console#/cases/"+ n_caseid +"/correspondences", "_blank");
+        }
+    </script>
+</p>
+<p>
+Admiral - EC2 ID, VPC ID, Public IP, ENI... : <input type=text id=admiralid onchange="fn_StringTrim(this.id.toString())" /> <button onclick="fn_OpenAdmiral()">Open Admiral</button>
+
+    <script>
+        function fn_OpenAdmiral() {
+            var n_admiralid = document.getElementById("admiralid").value;
+            window.open("https://admiral-iad.ec2.amazon.com/search?q="+ n_admiralid, "_blank");
+        }
+    </script>
+</p>
+
+<hr/>
+
+<details>
+<summary>
+PP: Slack message generator:</br>
+</summary>
+<P>
+<table>
+  <tr>
+    <td>Case severity</td>
+	<td>LC/Email</td>
+	<td>Service</td>
+	<td>Case ID</td>
+	<td>Subject</td>
+  </tr>
+  <tr>
+    <td>
+	  <Select id="Slack_sev" name="Slack_sev" size="5" onchange="fn_SetSlackMsg()">
+	    <option value=":sev1:">Sev 1</option>
+	    <option value=":sev2:">Sev 2</option>
+	    <option value=":sev3:">Sev 3</option>
+	    <option value=":sev4:">Sev 4</option>
+	    <option value=":sev5:">Sev 5</option>
+	  </Select>
+	</td>
+    <td>
+	  <Select id="Slack_LC" name="Slack_LC" size="3" onchange="fn_SetSlackMsg()">
+	    <option value=":slack_call:">Call</option>
+	    <option value=":speech_balloon:">Chat</option>
+	    <option value=":email:">Email</option>
+	  </Select>
+	</td>
+    <td>
+      <input type=text id="Slack_SVC" name="Slack_SVC" onchange="fn_SetSlackMsg()" />
+    </td>
+    <td>
+      <input type=text id="Slack_CaseID" name="Slack_CaseID" onchange="fn_SetSlackMsg()" />
+    </td>
+    <td>
+      <input type=text id="Slack_Subject" name="Slack_Subject" onchange="fn_SetSlackMsg()" />
+    </td>
+  </tr>
+  <tr>
+    <td colspan=5 id=Slack_msg></td>
+  </tr>
+  <tr>
+    <td colspan=5>
+      <button onclick="copyElementToClipboard('Slack_msg')">Copy</button>
+    </td>
+  </tr>
+</table>
+	<script>
+		function fn_SetSlackMsg() {
+			var n_Slack_sev = document.getElementById("Slack_sev").value;
+			var str_Slack_LC = document.getElementById("Slack_LC").value;
+			var str_Slack_SVC = document.getElementById("Slack_SVC").value;
+			var str_Slack_CaseLink = "<a href='https://command-center.support.aws.a2z.com/case-console#/cases/" + document.getElementById("Slack_CaseID").value +"'>" + document.getElementById("Slack_CaseID").value + "</a>";
+			var str_Slack_Subject = document.getElementById("Slack_Subject").value;
+
+			document.getElementById("Slack_msg").innerHTML = "| " + n_Slack_sev + " | " + str_Slack_LC + " | " + str_Slack_SVC + " | " + str_Slack_CaseLink + " | " + str_Slack_Subject;
+		}
+	</script>
+</P>
+
+<P>
+從Live contacts 複製一整行，貼到底下試試看:<br/>
+  <textarea rows="8" cols="80" id="Slack2_LC_msg" name="Slack2_LC_msg" onchange="fn_SetSlack2Msg()"></textarea>
+
+	<script>
+		function fn_SetSlack2Msg() {
+			var str_OriginalMsg = document.getElementById("Slack2_LC_msg").value;
+			var arrayOfLines = str_OriginalMsg.split("\n");
+
+			// 至少6行
+			if (arrayOfLines.length < 6)
+				document.getElementById("Slack_msg").innerHTML = "輸入錯誤"
+			else
+			{
+				var str_Slack_CaseLink = "<a href='https://command-center.support.aws.a2z.com/case-console#/cases/" + arrayOfLines[0].trim() +"'>" + arrayOfLines[0].trim() + "</a>";
+				var str_Slack_SVC = arrayOfLines[1].trim();
+
+				if (arrayOfLines[2].trim().toLowerCase().includes("chat"))
+					var str_Slack_LC = ":speech_balloon:";
+				else if (arrayOfLines[2].trim().toLowerCase().includes("voice"))
+					var str_Slack_LC = ":slack_call:";
+				else
+					//var str_Slack_LC = "[" + arrayOfLines[2].trim() + "]";
+					var str_Slack_LC = ":email:";
+
+				var str_Slack_Subject = arrayOfLines[3].trim();
+				var n_Slack_sev = ":sev" + arrayOfLines[5].trim() + ":"
+				var str_sev5_alarm = ""
+				if(arrayOfLines[5].trim() == "5")
+					str_sev5_alarm = " | :alert:"
+
+				document.getElementById("Slack_msg").innerHTML = "| " + n_Slack_sev + " | " + str_Slack_LC + " | " + str_Slack_SVC + " | " + str_Slack_CaseLink + " | " + str_Slack_Subject + str_sev5_alarm;
+			}
+		}
+
+
+function copyElementToClipboard(element) {
+  window.getSelection().removeAllRanges();
+  let range = document.createRange();
+  range.selectNode(typeof element === 'string' ? document.getElementById(element) : element);
+  window.getSelection().addRange(range);
+  document.execCommand('copy');
+  window.getSelection().removeAllRanges();
+}
+	</script>
+</P>
+</details>
+
+<hr />
+
+<details>
+<summary>
+Command Center 附件下載
+</summary>
+<p>
+複製 "Open in CloudValut" 的連結，貼到底下的欄位中進行下載</br>
+<input type=text id=CC_CloudVault_Link onchange="fn_StringTrim(this.id.toString())" size="50" /> <input type=button id=btn_CC_CloudVault_Link onclick='fn_DownloadCCAttachment()' value='下載'/>
+</p>
+<p id="str_CC_Attachment_Link"></p>
+    <script>
+        function fn_DownloadCCAttachment() {
+            var str_CloudVault_Link = document.getElementById("CC_CloudVault_Link").value;
+			const arr_CloudVault_Link = str_CloudVault_Link.split("/");
+			document.getElementById("str_CC_Attachment_Link").innerHTML = "https://global.case-api.support.aws.a2z.com/v1/cases/" + arr_CloudVault_Link[5] + "/communications/" + arr_CloudVault_Link[7] + "/attachments/" + arr_CloudVault_Link[9];
+            window.open("https://global.case-api.support.aws.a2z.com/v1/cases/" + arr_CloudVault_Link[5] + "/communications/" + arr_CloudVault_Link[7] + "/attachments/" + arr_CloudVault_Link[9], "_blank");
+        }
+    </script>
+</details>
+
+<hr />
+
+<details>
+<summary>
+好用連結
+</summary>
+==============================
+<p>
+<b>2025/12/30</b></br>
+<ul>
+<li> <a href="https://us-east-1.quicksight.aws.amazon.com/sn/account/emea-ls/dashboards/GM_TEAM" target="_blank">Shift Dashboard</a> (new 2026/02/26)
+| <a href="https://w.amazon.com/bin/view/AWSSupportMandarin/TPE/Miscellaneous/ShiftDashboard/" target="_blank">Shift Dashboard wiki</a></br>
+
+<li> <a href="https://w.amazon.com/bin/view/AWSSupportMandarin/TPE/Miscellaneous/CaseConsoleScripts/" target="_blank">Link to <b style="color:White;">SkillsSummary</b> GreaseMonkey here (also recommend other GM scripts if you are not using them yet)</a></br>
+
+<li> <a href="https://us-east-1.quicksight.aws.amazon.com/sn/dashboards/d0961935-371a-403e-9f22-accd57d7e3c2?directory_alias=aws-support-bia" target="_blank">SME directory</a></br>
+</ul>
+</p>
+<p>
+<b>Riceball deprecation: </b>Riceball is planning to be deprecated in March 2026.</br>
+<ul>
+<li>For Profile/Agents, please use alternative tools listed in the <a href="https://w.amazon.com/bin/view/AWSSupportMandarin/OperationalExcellence/EngineerSearch" target="_blank">Wiki</a>.
+<li>For Primary Tasks, please use <a href="https://tiny.amazon.com/pi7mtbth/pp-tasks" target="_blank">SIM-T search</a>.
+</ul>
+</p>
+==============================
+</details>
+
+<hr />
+
+<details>
+<summary>
+CDP
+</summary>
+<ul>
+<li><a href="https://command-center.support.aws.a2z.com/countdown/dashboard" target="_blank">CDP Dashboard</a>
+</ul>
+</details>
+
+<hr />
+
+<details>
+<summary>
+開發中功能
+</summary>
+<input type=button onclick="fn_getdata('https://command-center.support.aws.a2z.com/case-console%23/search?search=%28owner%3Dlouists%29+%26+%28lastOutboundDate%3E1735660800%29+%26+%28statusCode%3Dresolved%29', 'fetch1')" value="FETCH" />
+<input type=text id=fetch1>
+<script>
+  function fn_getdata(URL, ID)
+  {
+    document.getElementById(ID).value = fn_fetch_url("https://command-center.support.aws.a2z.com/");
+  }
+
+  function fn_fetch_url(URL)
+  {
+
+    try {
+      response = fetch(URL, {
+        mode: 'no-cors',
+        credentials: 'include'
+      });
+      if (!response.ok)
+        return "Error: [ " + response.status + " ]";
+      return response.json();
+    }
+    catch (error) {
+      return error.message;
+    }
+
+/*
+    fetch(URL, {
+      mode: 'no-cors',
+      method: 'GET',
+      credentials: 'include'
+    })
+      .then((response) => response.json())
+      .then((json) => {
+        console.log('Gotcha');
+      }).catch((err) => {
+        console.log("OHH" + err);
+    });
+*/
+  }
+</script>
+</details>
+
+<hr />
+
+<fieldset class="custom-fieldset">
+  <legend class="custom-legend">AI工具</legend>
+<a href="https://console.harmony.a2z.com/kumodr/" target="_blank">Diagnostic Reasoning AI</a>
+</fieldset>
+
+</body>
+</html>
+
+
